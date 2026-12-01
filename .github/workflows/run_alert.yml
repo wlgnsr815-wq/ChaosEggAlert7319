@@ -1,0 +1,23 @@
+name: Egg Alert Workflow
+
+on:
+  schedule:
+    - cron: "*/10 * * * *" # 10분마다 실행 (UTC 기준, GitHub Actions 최소 주기 5분 권장)
+  workflow_dispatch: # Actions 탭에서 수동 실행 버튼 활성화
+
+jobs:
+  run-alert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run alert.py
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python alert.py
